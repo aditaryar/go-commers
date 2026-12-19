@@ -7,6 +7,16 @@ import (
 	"github.com/jinzhu/gorm"
 )
 
+// Login godoc
+// @Summary      User login
+// @Tags         auth
+// @Accept       json
+// @Produce      json
+// @Param        credentials  body      models.User  true  "Username & Password"
+// @Success      200          {object}  map[string]string
+// @Failure      400          {object}  map[string]string
+// @Failure      401          {object}  map[string]string
+// @Router       /login [post]
 func Login(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var input models.User

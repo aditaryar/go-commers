@@ -8,11 +8,14 @@ import (
 	"github.com/jinzhu/gorm"
 )
 
-// @Summary Get a list of products
-// @Description Retrieve a list of products from the database.
-// @Produce json
-// @Success 200 {array} Product
-// @Router /products [get]
+// ListProducts godoc
+// @Summary      Get a list of products
+// @Description  Retrieve a list of products from the database.
+// @Tags         products
+// @Produce      json
+// @Security     BearerAuth
+// @Success      200  {array}  models.Product
+// @Router       /products [get]
 func ListProducts(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var products []models.Product
@@ -34,6 +37,14 @@ func ListProducts(db *gorm.DB) gin.HandlerFunc {
 	}
 }
 
+// GetProduct godoc
+// @Summary      Get a product by ID
+// @Tags         products
+// @Produce      json
+// @Param        id   path      int  true  "Product ID"
+// @Success      200  {object}  models.Product
+// @Failure      404  {object}  map[string]string
+// @Router       /products/{id} [get]
 func GetProduct(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id := c.Param("id")
@@ -46,6 +57,15 @@ func GetProduct(db *gorm.DB) gin.HandlerFunc {
 	}
 }
 
+// CreateProduct godoc
+// @Summary      Create a new product
+// @Tags         products
+// @Accept       json
+// @Produce      json
+// @Param        product  body      models.Product  true  "Product Data"
+// @Success      201      {object}  models.Product
+// @Failure      400      {object}  map[string]string
+// @Router       /products [post]
 func CreateProduct(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var input models.Product
@@ -59,6 +79,17 @@ func CreateProduct(db *gorm.DB) gin.HandlerFunc {
 	}
 }
 
+// UpdateProduct godoc
+// @Summary      Update a product
+// @Tags         products
+// @Accept       json
+// @Produce      json
+// @Param        id       path      int             true  "Product ID"
+// @Param        product  body      models.Product  true  "Updated Product Data"
+// @Success      200      {object}  models.Product
+// @Failure      400      {object}  map[string]string
+// @Failure      404      {object}  map[string]string
+// @Router       /products/{id} [put]
 func UpdateProduct(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id := c.Param("id")
@@ -79,6 +110,14 @@ func UpdateProduct(db *gorm.DB) gin.HandlerFunc {
 	}
 }
 
+// DeleteProduct godoc
+// @Summary      Delete a product
+// @Tags         products
+// @Produce      json
+// @Param        id   path      int  true  "Product ID"
+// @Success      200  {object}  map[string]string
+// @Failure      404  {object}  map[string]string
+// @Router       /products/{id} [delete]
 func DeleteProduct(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id := c.Param("id")
