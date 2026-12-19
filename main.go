@@ -2,16 +2,28 @@ package main
 
 import (
 	"go-commers/configs"
+	_ "go-commers/docs" // WAJIB: folder hasil generate `swag init` nanti
 	"go-commers/handlers"
 	"go-commers/middlewares"
 	"go-commers/migrations"
 
-	"github.com/gin-gonic/gin"
-
 	"net/http"
 	_ "net/http/pprof"
+
+	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
+// @title           Go-Commers API
+// @version         1.0
+// @description     Dokumentasi REST API untuk project go-commers.
+// @host            localhost:5000
+// @BasePath        /
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
 func main() {
 	db, err := configs.InitDB()
 	if err != nil {
@@ -23,6 +35,9 @@ func main() {
 	// seeders.Seed(db)
 
 	router := gin.Default()
+
+	// Route Swagger UI
+	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	// Rute CRUD Produk
 	router.GET("/products", middlewares.AuthMiddleware(), handlers.ListProducts(db))
